@@ -19,7 +19,8 @@ interface class ResourceLogger {
   ]) {
     var logLevel = switch (level) {
       LoggerLevel.debug => 0,
-      LoggerLevel.warning || LoggerLevel.error => 900,
+      LoggerLevel.warning => 900,
+      LoggerLevel.error => 1000,
     };
     log(message, error: error, level: logLevel, stackTrace: stackTrace);
   }

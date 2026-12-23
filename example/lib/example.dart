@@ -7,8 +7,9 @@
 import 'package:resource_storage/resource_storage.dart';
 
 void main() async {
-  final storage =
-      MemoryResourceStorage<String, Entity>(storageName: 'entity_storage');
+  final storage = MemoryResourceStorage<String, Entity>(
+    storageName: 'entity_storage',
+  );
   storage.put('key1', Entity('value1'));
   storage.put('key2', Entity('value2'));
   storage.put('key2', Entity('value2-1'));

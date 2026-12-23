@@ -6,3 +6,9 @@
 
 ## 1.0.2
 * Rename Logger to ResourceLogger
+
+## 1.1.0
+* Require Dart 3.8
+* Log an error of asynchronous `StorageDecoder` in [JsonStorageAdapter]
+* Use severe log level for `LoggerLevel.error` in default [ResourceLogger]
+* Add tests

@@ -1,6 +1,6 @@
 name: resource_storage
 description: "Base classes to implement resource storage for [cached_resource](https://pub.dev/packages/cached_resource) package."
-version: 1.0.2
+version: 1.1.0
 homepage: https://github.com/drstranges/resource_storage
 repository: https://github.com/drstranges/resource_storage
 issue_tracker: https://github.com/drstranges/resource_storage/issues
@@ -9,7 +9,8 @@ topics:
   - cache
 
 environment:
-  sdk: '>=3.2.0 <4.0.0'
+  sdk: '>=3.8.0 <4.0.0'
 
 dev_dependencies:
-  lints: ^3.0.0
+  lints: ^6.1.0
+  test: ^1.25.2

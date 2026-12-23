@@ -17,9 +17,9 @@ class JsonStorageAdapter<V> {
     required StorageDecoder<V> decode,
     required StorageExecutor executor,
     ResourceLogger? logger,
-  })  : _decode = decode,
-        _executor = executor,
-        _logger = logger;
+  }) : _decode = decode,
+       _executor = executor,
+       _logger = logger;
 
   final StorageDecoder<V> _decode;
   final StorageExecutor _executor;
@@ -36,8 +36,12 @@ class JsonStorageAdapter<V> {
       try {
         return jsonEncode(value);
       } catch (e, st) {
-        _logger?.trace(LoggerLevel.error,
-            'ResourceStorage: Error while jsonEncode', e, st);
+        _logger?.trace(
+          LoggerLevel.error,
+          'ResourceStorage: Error while jsonEncode',
+          e,
+          st,
+        );
         rethrow;
       }
     });
@@ -46,20 +50,29 @@ class JsonStorageAdapter<V> {
   /// Parses the string to JSON and then using [_decode] returns the resulting
   /// object with type [V].
   Future<V> decodeFromJson(dynamic json) async {
-    return _executor(() {
+    return _executor(() async {
       final dynamic jsonMap;
       try {
         jsonMap = jsonDecode(json);
       } catch (e, st) {
-        _logger?.trace(LoggerLevel.error,
-            'ResourceStorage: Error while jsonDecode', e, st);
+        _logger?.trace(
+          LoggerLevel.error,
+          'ResourceStorage: Error while jsonDecode',
+          e,
+          st,
+        );
         rethrow;
       }
       try {
-        return _decode(jsonMap);
+        // await to catch an error of asynchronous decoder as well
+        return await _decode(jsonMap);
       } catch (e, st) {
-        _logger?.trace(LoggerLevel.error,
-            'ResourceStorage: Error while decoding stored value', e, st);
+        _logger?.trace(
+          LoggerLevel.error,
+          'ResourceStorage: Error while decoding stored value',
+          e,
+          st,
+        );
         rethrow;
       }
     });

@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 /// Base classes to implement resource storage for `cached_resource` package.
-library resource_storage;
+library;
 
 export 'src/resource_storage.dart';
 export 'src/util/json_storage_adapter.dart';

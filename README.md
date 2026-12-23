@@ -11,5 +11,5 @@ Base classes to implement resource storage for [cached_resource](https://pub.dev
 4. `StorageDecoder`: interface for persistent storage decoding.
 5. `StorageExecutor`: interface for task executor that can be provided externally and its simple implementation `syncStorageExecutor`.
 6. `TimestampProvider`: helper class to use in tests for mocking of timestamp.
-7. `Logger`: base logger interface.
+7. `ResourceLogger`: base logger interface with default implementation.
 8. `JsonStorageAdapter`: helper class for toJson/fromJson conversion using provided executor.
